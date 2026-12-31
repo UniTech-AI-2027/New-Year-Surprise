@@ -1,0 +1,891 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027 | Spidey Love 💗</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:'Poppins',sans-serif;
+  color:#fff;
+  min-height:100vh;
+  overflow-x:hidden;
+  background:
+    radial-gradient(ellipse at 15% 10%,#76172f 0%,transparent 40%),
+    radial-gradient(ellipse at 85% 80%,#49204f 0%,transparent 45%),
+    linear-gradient(135deg,#100912,#240e1b,#100d20);
+}
+
+#magicCanvas{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:0;
+}
+
+.orb{
+  position:fixed;
+  width:240px;height:240px;
+  border-radius:50%;
+  filter:blur(85px);
+  opacity:.24;
+  pointer-events:none;
+  animation:orbMove 9s infinite alternate;
+}
+.orb.one{background:#ff1744;top:5%;left:-100px}
+.orb.two{background:#a34dff;bottom:5%;right:-100px}
+@keyframes orbMove{to{transform:translate(60px,40px) scale(1.3)}}
+
+/* SPIDER WEB DECORATION */
+
+.web{
+  position:fixed;
+  width:180px;
+  height:180px;
+  opacity:.20;
+  pointer-events:none;
+  z-index:1;
+}
+.web svg{width:100%;height:100%}
+.web.left{top:0;left:0}
+.web.right{top:0;right:0;transform:scaleX(-1)}
+.web.bottom{bottom:0;right:0;transform:rotate(180deg)}
+
+.spidey-corner{
+  position:fixed;
+  z-index:2;
+  font-size:30px;
+  opacity:.8;
+  pointer-events:none;
+  animation:spideySwing 4s ease-in-out infinite;
+}
+.spidey-corner.left{top:165px;left:12px}
+.spidey-corner.right{bottom:90px;right:12px;animation-delay:1s}
+
+@keyframes spideySwing{
+  0%,100%{transform:rotate(-12deg) translateY(0)}
+  50%{transform:rotate(12deg) translateY(10px)}
+}
+
+.container{
+  width:min(100% - 30px,850px);
+  margin:auto;
+  position:relative;
+  z-index:3;
+  text-align:center;
+  padding:55px 0 70px;
+}
+
+.tag{
+  display:inline-block;
+  padding:9px 17px;
+  border:1px solid #ff758e;
+  border-radius:30px;
+  color:#ffd5e7;
+  font-size:10px;
+  letter-spacing:2px;
+  background:#ffffff0c;
+  box-shadow:0 0 20px #ff174433;
+}
+
+h1{
+  font-size:clamp(42px,10vw,78px);
+  font-weight:400;
+  margin-top:25px;
+  font-family:'Great Vibes',cursive;
+  color:#ffe1ee;
+  text-shadow:0 0 25px #ff1744,0 0 50px #ff174466;
+}
+
+.year{
+  font-size:clamp(55px,13vw,95px);
+  font-weight:800;
+  line-height:1.1;
+  background:linear-gradient(90deg,#fff,#ff536e,#fff0f5);
+  color:transparent;
+  background-clip:text;
+  -webkit-background-clip:text;
+  filter:drop-shadow(0 5px 25px #ff174455);
+}
+
+.subtitle{
+  color:#f6c9dd;
+  font-size:13px;
+  margin:15px auto 25px;
+  line-height:1.8;
+  max-width:450px;
+}
+
+.spidey-line{
+  color:#ff9eb5;
+  font-size:11px;
+  letter-spacing:2px;
+  margin:20px auto;
+  text-shadow:0 0 12px #ff1744;
+}
+
+.music{
+  margin:15px auto 40px;
+  padding:13px 20px;
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  border:1px solid #ff758e;
+  border-radius:40px;
+  background:linear-gradient(120deg,#5b132b,#241329);
+  color:#fff;
+  cursor:pointer;
+  box-shadow:0 0 25px #ff174422;
+  font-family:inherit;
+  font-size:12px;
+}
+.music:hover{background:#85233d}
+.music-icon{font-size:20px}
+
+/* ENVELOPE */
+
+.envelope-area{margin:15px auto 30px;padding:25px 10px}
+
+.tap-text{
+  font-size:12px;
+  letter-spacing:2px;
+  color:#ffd2e5;
+  margin-bottom:20px;
+  animation:pulse 1.8s infinite;
+}
+@keyframes pulse{50%{opacity:.45;transform:scale(.98)}}
+
+.envelope{
+  position:relative;
+  width:230px;
+  height:150px;
+  margin:auto;
+  cursor:pointer;
+  perspective:700px;
+  filter:drop-shadow(0 10px 25px #ff174455);
+  transition:transform .3s;
+}
+.envelope:hover{transform:translateY(-5px)}
+
+.env-body{
+  position:absolute;
+  inset:0;
+  border-radius:7px;
+  background:linear-gradient(145deg,#ff6681,#a91b3b);
+  overflow:hidden;
+  border:1px solid #ffb4c5;
+}
+
+.env-body:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(35deg,transparent 49%,#ffffff25 50%,transparent 51%);
+}
+
+.env-flap{
+  position:absolute;
+  top:0;left:0;
+  width:0;height:0;
+  border-left:115px solid transparent;
+  border-right:115px solid transparent;
+  border-top:92px solid #ff9eaf;
+  transform-origin:top;
+  z-index:4;
+  transition:transform .9s ease;
+}
+
+.env-heart{
+  position:absolute;
+  z-index:5;
+  top:60px;left:95px;
+  font-size:38px;
+  transition:opacity .3s;
+  text-shadow:0 0 15px #fff;
+}
+
+.env-letter{
+  position:absolute;
+  width:190px;
+  height:120px;
+  left:20px;
+  bottom:8px;
+  border-radius:6px;
+  background:linear-gradient(#fff4f8,#ffe1ed);
+  color:#a32c63;
+  z-index:2;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  transition:transform 1s ease;
+}
+
+.env-letter strong{
+  font-family:'Great Vibes',cursive;
+  font-size:29px;
+}
+.env-letter span{font-size:10px;margin-top:5px}
+
+.spider-seal{
+  position:absolute;
+  z-index:6;
+  top:57px;
+  left:95px;
+  font-size:34px;
+  transition:opacity .3s;
+  filter:drop-shadow(0 0 8px #fff);
+}
+
+.envelope.open .env-flap{transform:rotateX(180deg);z-index:1}
+.envelope.open .env-letter{transform:translateY(-105px);z-index:5}
+.envelope.open .env-heart,
+.envelope.open .spider-seal{opacity:0}
+
+.open-hint{
+  font-size:11px;
+  color:#eebbd1;
+  margin-top:18px;
+}
+
+/* SURPRISE */
+
+#surprise{
+  display:none;
+  opacity:0;
+  transform:translateY(25px);
+  transition:opacity 1s,transform 1s;
+}
+#surprise.show{display:block;opacity:1;transform:translateY(0)}
+
+.section-title{
+  font-family:'Great Vibes',cursive;
+  font-size:42px;
+  color:#ffd7e8;
+  margin:45px 0 10px;
+  text-shadow:0 0 20px #ff174455;
+}
+
+.section-sub{
+  color:#e7b9ce;
+  font-size:12px;
+  margin-bottom:25px;
+}
+
+.comic-label{
+  display:inline-block;
+  padding:7px 15px;
+  background:#a71932;
+  border:1px solid #ff849a;
+  transform:rotate(-2deg);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:2px;
+  box-shadow:4px 4px 0 #42101e;
+  margin:15px 0;
+}
+
+/* GALLERY */
+
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:17px;
+  margin:25px 0 45px;
+}
+
+.frame{
+  background:linear-gradient(145deg,#fff0f5,#ffdce9);
+  color:#77314f;
+  padding:9px 9px 15px;
+  border-radius:5px;
+  transform:rotate(var(--tilt));
+  box-shadow:0 8px 25px #0004,0 0 12px #ff174422;
+  transition:transform .3s;
+  position:relative;
+  border:1px solid #ffb2c8;
+}
+
+.frame:hover{
+  transform:rotate(0deg) scale(1.035);
+  z-index:2;
+}
+
+.frame img{
+  width:100%;
+  height:190px;
+  object-fit:cover;
+  display:block;
+  border-radius:3px;
+  cursor:pointer;
+  background:#eac3d4;
+}
+
+.frame p{
+  font-family:'Great Vibes',cursive;
+  font-size:21px;
+  margin-top:10px;
+}
+
+.frame:before{
+  content:"";
+  position:absolute;
+  top:-8px;left:40%;
+  width:42px;height:15px;
+  background:#ffb4c5bb;
+  transform:rotate(-8deg);
+  z-index:3;
+}
+
+.frame:after{
+  content:"🕷️";
+  position:absolute;
+  right:8px;
+  bottom:9px;
+  font-size:13px;
+}
+
+/* LETTER */
+
+.letter-card{
+  margin:35px auto;
+  padding:27px 20px;
+  max-width:650px;
+  background:linear-gradient(145deg,#fff0f5,#f9dce9);
+  color:#70334d;
+  border-radius:15px;
+  box-shadow:0 10px 40px #ff174433;
+  text-align:left;
+  line-height:2;
+  font-size:13px;
+  white-space:pre-line;
+  border:2px solid #ff9eb8;
+  position:relative;
+  overflow:hidden;
+}
+
+.letter-card:before{
+  content:"🕸️";
+  position:absolute;
+  right:8px;
+  top:5px;
+  font-size:35px;
+  opacity:.35;
+}
+
+.letter-heading{
+  font-family:'Great Vibes',cursive;
+  font-size:38px;
+  color:#c13d77;
+  text-align:center;
+  margin-bottom:18px;
+}
+
+.signature{
+  font-family:'Great Vibes',cursive;
+  font-size:31px;
+  color:#c13d77;
+  text-align:right;
+  margin-top:20px;
+}
+
+.end-message{
+  font-family:'Great Vibes',cursive;
+  font-size:32px;
+  color:#ffd5e6;
+  margin:45px 0 20px;
+}
+
+.spidey-message{
+  display:inline-block;
+  border:1px solid #ff526d;
+  border-radius:30px;
+  padding:10px 17px;
+  color:#ffd1dc;
+  background:#a7193222;
+  font-size:11px;
+  margin:10px 0;
+  box-shadow:0 0 18px #ff174422;
+}
+
+footer{
+  color:#d7a9c0;
+  font-size:10px;
+  margin-top:35px;
+  letter-spacing:1px;
+}
+
+/* PHOTO VIEWER */
+
+.viewer{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:20;
+  background:#100813ee;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.viewer.active{display:flex}
+.viewer img{
+  max-width:100%;
+  max-height:85vh;
+  object-fit:contain;
+  border:5px solid #fff0f5;
+  border-radius:8px;
+}
+.close{
+  position:absolute;
+  top:20px;right:22px;
+  border:0;
+  background:#ffffff22;
+  color:white;
+  border-radius:50%;
+  width:40px;height:40px;
+  font-size:25px;
+  cursor:pointer;
+}
+
+.float-item{
+  position:fixed;
+  pointer-events:none;
+  z-index:2;
+  animation:floatUp linear forwards;
+  opacity:.8;
+}
+@keyframes floatUp{
+  0%{transform:translateY(0) rotate(0deg);opacity:0}
+  15%{opacity:.8}
+  100%{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+
+@media(max-width:480px){
+  .container{padding-top:40px}
+  .gallery{gap:12px}
+  .frame img{height:150px}
+  .letter-card{font-size:12px;padding:20px 15px}
+  .envelope{transform:scale(.95)}
+  .web{width:120px;height:120px}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="magicCanvas"></canvas>
+<div class="orb one"></div>
+<div class="orb two"></div>
+
+<!-- WEB DECORATIONS -->
+
+<div class="web left">
+<svg viewBox="0 0 180 180" fill="none" stroke="#ff839e" stroke-width="1.2">
+<path d="M0 0 L180 180 M0 0 L180 0 M0 0 L0 180 M0 0 L120 180 M0 0 L180 120"/>
+<path d="M0 35 Q40 25 35 0 M0 75 Q85 65 75 0 M0 120 Q130 110 120 0 M35 180 Q45 45 180 35 M75 180 Q85 85 180 75"/>
+</svg>
+</div>
+
+<div class="web right">
+<svg viewBox="0 0 180 180" fill="none" stroke="#ff839e" stroke-width="1.2">
+<path d="M0 0 L180 180 M0 0 L180 0 M0 0 L0 180 M0 0 L120 180 M0 0 L180 120"/>
+<path d="M0 35 Q40 25 35 0 M0 75 Q85 65 75 0 M0 120 Q130 110 120 0 M35 180 Q45 45 180 35 M75 180 Q85 85 180 75"/>
+</svg>
+</div>
+
+<div class="web bottom">
+<svg viewBox="0 0 180 180" fill="none" stroke="#ff839e" stroke-width="1.2">
+<path d="M0 0 L180 180 M0 0 L180 0 M0 0 L0 180 M0 0 L120 180 M0 0 L180 120"/>
+<path d="M0 35 Q40 25 35 0 M0 75 Q85 65 75 0 M0 120 Q130 110 120 0 M35 180 Q45 45 180 35 M75 180 Q85 85 180 75"/>
+</svg>
+</div>
+
+<div class="spidey-corner left">🕷️</div>
+<div class="spidey-corner right">🕸️</div>
+
+<div class="container">
+
+  <div class="tag">✦ A LITTLE MAGIC FOR YOU ✦</div>
+
+  <h1>Happy New Year</h1>
+  <div class="year">2027</div>
+
+  <p class="subtitle">
+    A new chapter, a thousand memories and countless reasons to smile.
+    May this year be as beautiful as you are. 💗
+  </p>
+
+  <div class="spidey-line">🕷️ YOUR FRIENDLY NEIGHBOURHOOD LOVE STORY 🕸️</div>
+
+  <button class="music" id="musicButton" onclick="toggleMusic()">
+    <span class="music-icon">♫</span>
+    <span id="musicText">Play Our Love Melody</span>
+  </button>
+
+  <div class="envelope-area">
+    <div class="tap-text">✧ A LITTLE MAGIC IS WAITING ✧</div>
+
+    <div class="envelope" id="envelope" onclick="revealSurprise()">
+      <div class="env-body"></div>
+      <div class="env-letter">
+        <strong>For You 💗</strong>
+        <span>A little letter from my heart</span>
+      </div>
+      <div class="env-flap"></div>
+      <div class="spider-seal">🕷️</div>
+      <div class="env-heart">❤️</div>
+    </div>
+
+    <p class="open-hint" id="openHint">Touch the letter to open it ✨</p>
+  </div>
+
+  <div id="surprise">
+
+    <div class="comic-label">✦ OUR AMAZING LITTLE UNIVERSE ✦</div>
+
+    <h2 class="section-title">Our Little Memories 🌷</h2>
+    <p class="section-sub">Every picture holds a little piece of happiness.</p>
+
+    <div class="gallery">
+
+      <div class="frame" style="--tilt:-2deg">
+        <img src="./Image/IMG_20261231_203151.jpg" onclick="openPhoto(this.src)" alt="Memory 1">
+        <p>A beautiful memory 💗</p>
+      </div>
+
+      <div class="frame" style="--tilt:2deg">
+        <img src="./Image/IMG_20261231_225448.jpg" onclick="openPhoto(this.src)" alt="Memory 2">
+        <p>Little moments 🌸</p>
+      </div>
+
+      <div class="frame" style="--tilt:1deg">
+        <img src="./Image/IMG_20261231_225549.jpg" onclick="openPhoto(this.src)" alt="Memory 3">
+        <p>Forever special ✨</p>
+      </div>
+
+      <div class="frame" style="--tilt:-2deg">
+        <img src="./Image/IMG_20261231_225602.jpg" onclick="openPhoto(this.src)" alt="Memory 4">
+        <p>Sweet memories 🦋</p>
+      </div>
+
+      <div class="frame" style="--tilt:-2deg">
+        <img src="./Image/IMG_20261231_225616.jpg" onclick="openPhoto(this.src)" alt="Memory 5">
+        <p>Our little world 🌷</p>
+      </div>
+
+      <div class="frame" style="--tilt:2deg">
+        <img src="./Image/IMG_20261231_225855.jpg" onclick="openPhoto(this.src)" alt="Memory 6">
+        <p>Moments to cherish 💕</p>
+      </div>
+
+      <div class="frame" style="--tilt:2deg">
+        <img src="./Image/IMG_20261231_225907.jpg" onclick="openPhoto(this.src)" alt="Memory 7">
+        <p>Happiness captured 🌻</p>
+      </div>
+
+      <div class="frame" style="--tilt:-2deg">
+        <img src="./Image/Snapchat-1019084073.jpg" onclick="openPhoto(this.src)" alt="Memory 8">
+        <p>Cutest memories 🍓</p>
+      </div>
+
+      <div class="frame" style="--tilt:-2deg">
+        <img src="./Image/Snapchat-1971616416.jpg" onclick="openPhoto(this.src)" alt="Memory 9">
+        <p>Beautiful together 💫</p>
+      </div>
+
+      <div class="frame" style="--tilt:2deg">
+        <img src="./Image/Snapchat-2132134081.jpg" onclick="openPhoto(this.src)" alt="Memory 10">
+        <p>Little happiness 🐼</p>
+      </div>
+
+      <div class="frame" style="--tilt:-1deg">
+        <img src="./Image/Snapchat-219152518.jpg" onclick="openPhoto(this.src)" alt="Memory 11">
+        <p>To many more memories ❤️</p>
+      </div>
+
+    </div>
+
+    <div class="spidey-message">🕷️ Even superheroes need special people ❤️</div>
+
+    <h2 class="section-title">A Letter For You 💌</h2>
+    <p class="section-sub">Some words that deserve a special place.</p>
+
+    <div class="letter-card">
+
+      <div class="letter-heading">To My Cutiee Piee 💗</div>
+
+Hiii 😋💕
+My Cutiee piee, another year has gone...
+Now meri chhoti si bacchi thodi si badi ho gai hai na 😘🍓💛 Mera Man kare toh main tujhe kabhi bada ni hone du coz you are my chhotu sa baccha ek dam cutu cutu saa na 🤭🌿✨
+
+Well 2026 utna accha toh nahi gaya but yupp say him to buh byiee and Let's welcome 2027 with Joy, happiness and lots of Fun... 😚🩷🍀
+
+Meri bubu, meri rasmalai, meri jaan tu pahle special thi and is year toh aur bhi jada special ho jayegi coz coz coz I will make you laugh a lot and inna jada inna jada ki 2027 teri life ka sabse best year hoga 🐦🌻🌺...
+
+Ham Is saal bohot sari masti karege bohot sara dhamal karenge bohot bohot bohot maje karenge sath me 🐼🍁🍟...
+
+Someone said me ki write some para for meeh naaa 🤭🎀🍀...
+
+Para nhi bacchu Tu puri ki puri novel hai ek aesthetic fascinating and attractive novel jiske har page par ek lovely and cute sa message hai 😋💕🌿...
+
+Tu mere liye itni nahi bohot special hai aur special logo se kabhi dur nahi jaate 🫠❤✨...
+
+Yaad hai, hamne kitni sari ladai ki thi kitni baar ek dusre ko hurt kiya but still ham dono ek dusre ek special persons rahe hain 😋🪷💫...
+
+Teri tareef me kya likhu yaar...
+
+Agar hu main khuli kitab sa
+Tu vo sunehara panna hai,
+Jisko padhna chahu main har ek dafa
+Tu bhagwaan ne mere liye chuna hai...
+
+Khushbu teri baato me
+Perfume toh bas kehne ko,
+Nasha teri aankhon me
+Eye contact to ek bahane hain...
+
+Har lamhaa special ho jata hai
+Jab tu hoti mere pass hai,
+Dil baar baar bolta hai
+Tu hamesha mere pass reh...
+
+Yaad hai mujhe jab maine first time kiss kiya tha
+Thoda sa Tu sharmai thi thoda sa main sharmaya tha,
+Hug kiya tha jab ek dusre ko ham dono ne
+Thoda sa sukoon ham dono ko mila tha...
+.
+.
+.
+
+Yaar pta hai teri saari baatein mai shayari bana kr likh dunga toh bhi notebook kam pad jayegi yarr 🥹🍿🎈...
+
+Ek cheez mujhe hamesha special lagti hai teri ki tu meri thode time ki smile ke liye happiness ke liye apni izzat ki bhi parwah ni karti hai yaar 🥲❤🌿...
+
+I love you so much ki tu itna sab kardeti hai mere liye still main tujhe aisa feel karata hu jaise ki kam ho sab 🥲💕✨...
+
+Pta hai mera ek dream hai jisme tujhse meri shadi ho ham dono ka ek ghar ho ek happy family ho aur hamari family me main boss Tu ho 🥹🪻🩵
+
+Tere bina mera dil broken tha but abhi vo kuch yun dikhta hai ❤️‍🩹...
+
+Yaar Sriii koi kuch bhi bole but mere liye tu meri goddess hai meri devi hai meri maa hai meri puri duniya Tu hai 🥲🌿💛
+
+Mujhe Cramps ke time teri pampering karna pasand hai, jab tu naraz hoti hai tujhe manana pasand hai aur teri baatein sunn mera vo kaam hai jo out of syllabus ho kar bhi syllabus me included hai 😋🌸🍓...
+
+      <div class="signature">I LoVe You Srishti Pandey ❤✨</div>
+    </div>
+
+    <div class="end-message">Here's to us & a beautiful 2027 🌙</div>
+
+    <div class="spidey-message">🕸️ Sending you a web-full of happiness! 🕷️</div>
+
+  </div>
+
+  <footer>MADE WITH LOTS OF LOVE ✦ HAPPY NEW YEAR 2027</footer>
+
+</div>
+
+<div class="viewer" id="viewer" onclick="closePhoto()">
+  <button class="close" onclick="closePhoto()">×</button>
+  <img id="viewerImage" src="" alt="Memory">
+</div>
+
+<script>
+
+// STARRY BACKGROUND
+
+const canvas=document.getElementById("magicCanvas");
+const ctx=canvas.getContext("2d");
+let stars=[];
+
+function resizeCanvas(){
+  canvas.width=window.innerWidth;
+  canvas.height=window.innerHeight;
+  stars=Array.from({length:100},()=>({
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height,
+    r:Math.random()*1.6+.3,
+    a:Math.random(),
+    s:Math.random()*.015+.004
+  }));
+}
+
+function drawStars(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  stars.forEach(star=>{
+    star.a+=star.s;
+    const opacity=.3+Math.abs(Math.sin(star.a))*.7;
+    ctx.fillStyle=`rgba(255,220,240,${opacity})`;
+    ctx.beginPath();
+    ctx.arc(star.x,star.y,star.r,0,Math.PI*2);
+    ctx.fill();
+  });
+  requestAnimationFrame(drawStars);
+}
+
+resizeCanvas();
+drawStars();
+window.addEventListener("resize",resizeCanvas);
+
+// FLOATING HEARTS AND SPIDEY DECORATIONS
+
+const symbols=["💗","🌸","✨","🦋","🌷","💕","🕷️","❤️","🕸️","🌹"];
+
+function createFloatingItem(){
+  const item=document.createElement("div");
+  item.className="float-item";
+  item.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+  item.style.left=Math.random()*100+"vw";
+  item.style.bottom="-35px";
+  item.style.fontSize=(12+Math.random()*18)+"px";
+  item.style.animationDuration=(7+Math.random()*7)+"s";
+  document.body.appendChild(item);
+  setTimeout(()=>item.remove(),15000);
+}
+
+setInterval(createFloatingItem,850);
+
+// ENVELOPE
+
+let isOpen=false;
+
+function revealSurprise(){
+  const envelope=document.getElementById("envelope");
+  const surprise=document.getElementById("surprise");
+  const hint=document.getElementById("openHint");
+
+  if(!isOpen){
+    isOpen=true;
+    envelope.classList.add("open");
+    hint.textContent="Your little surprise is opening... 💗";
+
+    setTimeout(()=>{
+      surprise.style.display="block";
+      requestAnimationFrame(()=>{
+        surprise.classList.add("show");
+        hint.textContent="A little surprise, made just for you ✨";
+        surprise.scrollIntoView({behavior:"smooth",block:"start"});
+      });
+    },700);
+
+  }else{
+    isOpen=false;
+    envelope.classList.remove("open");
+    surprise.classList.remove("show");
+    hint.textContent="Touch the letter to open it ✨";
+
+    setTimeout(()=>{
+      surprise.style.display="none";
+    },900);
+  }
+}
+
+// PHOTO VIEWER
+
+function openPhoto(src){
+  document.getElementById("viewerImage").src=src;
+  document.getElementById("viewer").classList.add("active");
+}
+
+function closePhoto(){
+  document.getElementById("viewer").classList.remove("active");
+}
+
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape")closePhoto();
+});
+
+// ORIGINAL PIANO-STYLE LOVE MELODY
+
+let audioContext=null;
+let masterGain=null;
+let musicPlaying=false;
+let melodyTimer=null;
+let noteIndex=0;
+
+const melody=[
+  [261.63,329.63,392.00],
+  [293.66,349.23,440.00],
+  [329.63,392.00,493.88],
+  [261.63,329.63,392.00],
+  [349.23,440.00,523.25],
+  [329.63,392.00,493.88],
+  [293.66,349.23,440.00],
+  [261.63,329.63,392.00]
+];
+
+function pianoNote(freq){
+  if(!audioContext||!masterGain)return;
+
+  const osc=audioContext.createOscillator();
+  const gain=audioContext.createGain();
+
+  osc.type="sine";
+  osc.frequency.value=freq;
+
+  const now=audioContext.currentTime;
+
+  gain.gain.setValueAtTime(0,now);
+  gain.gain.linearRampToValueAtTime(.22,now+.025);
+  gain.gain.exponentialRampToValueAtTime(.001,now+1.5);
+
+  osc.connect(gain);
+  gain.connect(masterGain);
+
+  osc.start(now);
+  osc.stop(now+1.6);
+}
+
+function playMelodyStep(){
+  const chord=melody[noteIndex%melody.length];
+
+  pianoNote(chord[0]);
+  setTimeout(()=>pianoNote(chord[1]),100);
+  setTimeout(()=>pianoNote(chord[2]),200);
+
+  noteIndex++;
+}
+
+async function toggleMusic(){
+  const button=document.getElementById("musicText");
+
+  if(!audioContext){
+    const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+    if(!AudioContextClass){
+      button.textContent="Music not supported in this browser";
+      return;
+    }
+
+    audioContext=new AudioContextClass();
+    masterGain=audioContext.createGain();
+    masterGain.gain.value=.65;
+    masterGain.connect(audioContext.destination);
+  }
+
+  if(audioContext.state==="suspended"){
+    await audioContext.resume();
+  }
+
+  if(!musicPlaying){
+    musicPlaying=true;
+    button.textContent="Pause Our Love Melody ♡";
+    playMelodyStep();
+    melodyTimer=setInterval(playMelodyStep,620);
+  }else{
+    musicPlaying=false;
+    clearInterval(melodyTimer);
+    button.textContent="Play Our Love Melody";
+  }
+}
+
+</script>
+
+</body>
+</html>
